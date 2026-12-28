@@ -1,0 +1,23 @@
+{
+  "name": "Amirnet Lagoon",
+  "short_name": "Amirnet",
+  "description": "Words, lessons and practice exams for AMIRNET, in English, Arabic and Hebrew.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eaf4f7",
+  "theme_color": "#eaf4f7",
+  "categories": ["education"],
+  "icons": [
+    { "src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icons/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today's session", "url": "./index.html#session", "icons": [{ "src": "img/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Flashcards", "url": "./index.html#cards", "icons": [{ "src": "img/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Exams", "url": "./index.html#exams", "icons": [{ "src": "img/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

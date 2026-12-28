@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amirnet Lagoon</title>
+<meta name="claude:search" content="Study site for AMIRNET, the English placement test of Israeli universities, in English, Arabic and Hebrew. 2,710 words with recordings, definitions and example sentences, a daily session with spaced review, eight lessons, a study library, a new random exam at any time from about 1,700 questions with the structure and timing of the real one, ten adaptive practice exams, the 14 TBT exams, and an exam book with 80 sets of sentence completions, restatements and reading texts, all explained. Light and dark, wallpapers, a private copy of your progress.">
+<meta name="description" content="Words, lessons and practice exams for AMIRNET, the English placement test of Israeli universities and colleges. In English, Arabic and Hebrew.">
+<meta name="theme-color" content="#eaf4f7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Amirnet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" href="img/icons/icon-64.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<script>
+/* Before the first picture: the saved language, light or dark, text size and motion, so nothing jumps or flashes. */
+(function (d) {
+  try {
+    var get = function (k) { return JSON.parse(localStorage.getItem(k) || 'null'); }, look = get('amirnet-look') || {}, lang = get('amirnet-lang');
+    var host = d.dataset.theme, dark = matchMedia('(prefers-color-scheme: dark)').matches, mode = look.theme === 'light' || look.theme === 'dark' ? look.theme : host === 'light' || host === 'dark' ? host : dark ? 'dark' : 'light';
+    d.dataset.mode = mode; d.dataset.ink = mode === 'dark' ? 'light' : 'dark'; d.style.colorScheme = mode;
+    if (look.size !== undefined) d.style.fontSize = ['93.75%', '100%', '112.5%', '125%'][look.size];
+    if (look.calm) d.dataset.motion = 'off';
+    if (lang === 'ar' || lang === 'he') { d.lang = lang; d.dir = 'rtl'; }
+  } catch (e) { d.dataset.mode = 'light'; d.dataset.ink = 'dark'; }
+})(document.documentElement);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/frame.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="css/pages.css">
+<script defer src="js/util.js"></script>
+<script defer src="js/strings.js"></script>
+<script defer src="js/i18n.js"></script>
+<script defer src="js/icons.js"></script>
+<script defer src="js/pip.js"></script>
+<script defer src="js/store.js"></script>
+<script defer src="js/content.js"></script>
+<script defer src="js/audio.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/question.js"></script>
+<script defer src="js/rounds.js"></script>
+<script defer src="js/draw.js"></script>
+<script defer src="js/walls.js"></script>
+<script defer src="js/look.js"></script>
+<script defer src="js/pwa.js"></script>
+<script defer src="js/assistant.js"></script>
+<script defer src="js/pages/today.js"></script>
+<script defer src="js/pages/learn.js"></script>
+<script defer src="js/pages/words.js"></script>
+<script defer src="js/pages/practice.js"></script>
+<script defer src="js/pages/exams.js"></script>
+<script defer src="js/pages/results.js"></script>
+<script defer src="js/pages/progress.js"></script>
+<script defer src="js/pages/options.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body class="busy">
+<div id="wall" aria-hidden="true"><i class="veil"></i></div>
+<button type="button" id="skip" data-do="skip"></button>
+<nav id="side"></nav>
+<header id="bar"></header>
+<main id="main" tabindex="-1"></main>
+<nav id="tabs"></nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="busy" aria-hidden="true"><i></i></div>
+</body>
+</html>
