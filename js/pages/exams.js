@@ -40,11 +40,11 @@ function examDef(id, src) {
     return { id, kind: 'set', name: t('set_' + m[1], { n: m[2] }), sub: m[1] === 'rs' ? B.th : m[1] === 'rc' ? B.t.map(x => x.t).join(' · ') : t('blevel_' + B.lv), count: 1, kinds: [m[1]], open: () => ({ id: m[1], v: 'm' }), keys: () => B.q.map((_, j) => `${h}:${B.n}:${j}`), type: () => m[1], minutes: () => min };
   }
   const P = PACKS[id]; if (!P) return null;
-  return { id, kind: 'pack', name: t('packExam', { t: iso(PACKINFO[P.pack].title), n: P.n || id }), count: P.sec.length, kinds: P.sec.map(s => s[0]), open: i => ({ id: 'p' + i, v: 'm' }), keys: s => P.sec[+s.id.slice(1)][1].map((_, j) => `p:${id}:${s.id.slice(1)}:${j}`), type: s => P.sec[+s.id.slice(1)][0], minutes: s => { const k = P.sec[+s.id.slice(1)]; return Math.round(k[1].length * LAWS[k[0]].m / LAWS[k[0]].q); }, tab: P.tab };
+  return { id, kind: 'pack', name: P.pack === TBT ? t('tbtExam', { n: P.n }) : t('packExam', { t: iso(PACKINFO[P.pack].title), n: P.n || id }), count: P.sec.length, kinds: P.sec.map(s => s[0]), open: i => ({ id: 'p' + i, v: 'm' }), keys: s => P.sec[+s.id.slice(1)][1].map((_, j) => `p:${id}:${s.id.slice(1)}:${j}`), type: s => P.sec[+s.id.slice(1)][0], minutes: s => { const k = P.sec[+s.id.slice(1)]; return Math.round(k[1].length * LAWS[k[0]].m / LAWS[k[0]].q); }, tab: P.tab };
 }
 const examFiles = id => id === 'random' ? DRAWFROM : /^\d+$/.test(id) ? ['exams'] : /^(sc|rs|rc)\d+$/.test(id) ? [SETKIND[id.slice(0, 2)][0]] : TBTID.test(id) ? [TBT] : [];
 /* the name of a finished or open exam, also while its questions aren't loaded */
-const examName = r => { const n = String(r.n); return /^\d+$/.test(n) ? t('examN', { n }) : n === 'random' ? t('randomN', { n: randomNo(r) }) : TBTID.test(n) ? t('packExam', { t: iso(TBTNAME), n: n.slice(1) }) : examDef(n)?.name || esc(n); };
+const examName = r => { const n = String(r.n); return /^\d+$/.test(n) ? t('examN', { n }) : n === 'random' ? t('randomN', { n: randomNo(r) }) : TBTID.test(n) ? t('tbtExam', { n: n.slice(1) }) : examDef(n)?.name || esc(n); };
 const CLOCK = { real: 1, more: 1.25, off: 0 };
 
 /* ---------- list ---------- */
@@ -52,7 +52,7 @@ const bestOf = id => { const A = S.runs.filter(r => !r.old && String(r.n) === St
 PAGE.exams = {
   live: true, needs: a => ['exams', ...(a === 'book' ? ['book-sc', 'book-rs', 'book-rc'] : a === TBT ? [TBT] : [])], parent: () => 'exams', tab: () => 'exams',
   html(arg) {
-    const tabs = [['full', t('fullExams')], ['book', t('examBook')], [TBT, TBTNAME], ...addedPacks().map(p => [p.id, esc(p.title)])], view = tabs.some(x => x[0] === arg) ? arg : 'full';
+    const tabs = [['full', t('fullExams')], ['book', t('examBook')], [TBT, t('tbtName')], ...addedPacks().map(p => [p.id, esc(p.title)])], view = tabs.some(x => x[0] === arg) ? arg : 'full';
     return `${pageHead(t('nav_exams'), t({ full: 'examsP', book: 'bookP', [TBT]: 'tbtP' }[view] || 'packP'))}<div class="tools">${seg(tabs, view, 'xview', t('examKind'), 'wide')}</div>${view === 'book' ? bookView() : view === 'full' ? fullView() : packView(PACKINFO[view])}${footer()}`;
   }
 };

@@ -115,7 +115,7 @@ const missed = () => Object.entries(S.miss).filter(x => x[1] > 0).sort((a, b) =>
 /* ---------- exam packs ----------
    { id, title, by?, exams: [{ id, n, sec: [[type, [{ id, q, o, a, e, g?, fl? }]]], pas?: [[line]], tab?: [score for 0, 1, 2… mistakes] }] }
    The TBT exams (data/tbt.json, exams t1 to t14) belong to the site. Everybody can add further packs from a file. */
-const TBT = 'tbt', TBTNAME = 'TBT Amirnet', TBTID = /^t\d+$/, OURS = /^(tbt|full|book|random|(t|sc|rs|rc)\d+)$/;          // names that an added pack can't use
+const TBT = 'tbt', TBTID = /^t\d+$/, OURS = /^(tbt|full|book|random|(t|sc|rs|rc)\d+)$/;          // names that an added pack can't use
 const PACKINFO = {}, addedPacks = () => Object.values(PACKINFO).filter(p => p.id !== TBT);
 function putPack(p) {
   PACKINFO[p.id] = { id: p.id, title: p.title, by: p.by || '', ids: p.exams.map(x => x.id) };

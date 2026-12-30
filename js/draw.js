@@ -81,4 +81,4 @@ function randomDef(src) {
   };
 }
 /* where a question of a random exam comes from */
-const sourceOf = key => { const [h, n] = key.split(':'); return h === 'x' ? t('examN', { n }) : h === 'p' ? t('packExam', { t: iso(PACKINFO[PACKS[n].pack].title), n: PACKS[n].n }) : /^b/.test(h) ? t('examBook') : t('nav_practice'); };
+const sourceOf = key => { const [h, n] = key.split(':'); return h === 'x' ? t('examN', { n }) : h === 'p' ? t('tbtExam', { n: PACKS[n].n }) : /^b/.test(h) ? t('examBook') : t('nav_practice'); };
