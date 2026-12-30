@@ -262,6 +262,8 @@ a.row-i:active, button.row-i:active, label.row-i:active { background: var(--tint
 .empty .btn { margin-top: 8px; }
 .foot { margin-top: clamp(36px, 5vw, 60px); font-size: .9rem; color: var(--sub); display: grid; gap: 6px; max-width: 78ch; text-wrap: pretty; }
 .foot a { display: inline-block; padding: 10px 0; }
+.gnav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.nojs { max-width: 60ch; margin: 12vh auto; padding: 0 20px; display: grid; gap: 14px; }
 
 /* Pip. In the dark he stands on a pale disc, because his navy lines need light behind them. */
 .pip { width: 120px; height: auto; flex: none; overflow: visible; }

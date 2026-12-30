@@ -37,5 +37,6 @@ function setLang(code, quiet) {
   const d = document.documentElement; d.lang = code; d.dir = LANGS[code].dir;
   if (!quiet) { store.set('amirnet-lang', code); S.set.lang = code; save(); }
 }
-/* First visit: the language of the device, if the app speaks it. */
-const firstLang = () => store.get('amirnet-lang') || (navigator.languages || [navigator.language || 'en']).map(l => l.slice(0, 2).replace('iw', 'he')).find(l => LANGS[l]) || 'en';
+/* First visit: the language of the guide page that led here (/ar/…), else the language of the device, if the app speaks it. */
+const guideLang = () => { try { const u = new URL(document.referrer); return u.origin === location.origin && u.pathname.match(/\/(en|ar|he)\//)?.[1]; } catch (e) { return null; } };
+const firstLang = () => store.get('amirnet-lang') || guideLang() || (navigator.languages || [navigator.language || 'en']).map(l => l.slice(0, 2).replace('iw', 'he')).find(l => LANGS[l]) || 'en';

@@ -30,7 +30,8 @@ function wordCard() {
   const i = wordOfDay(), w = WORDS[i];
   return `<section class="sect"><h2>${t('wordOfDay')}</h2><div class="card pad wod"><div><div class="wq">${wordSound(i, 'big')}<div>${en(esc(w[0]), 'b', 'bigw')}<p class="sub">${ipa(i)} ${posName(w[WC.pos])}</p></div></div>${wordGloss(i, 'p', 'biggl')}${en(esc(w[WC.def]), 'p')}</div><div class="exs">${exampleRow(i, 0)}${exampleRow(i, 1)}</div></div></section>`;
 }
-const footer = () => `<footer class="foot"><p>${t('footNote')}</p><p><a href="${NITE}">${t('officialTests')}</a><span aria-hidden="true"> · </span><a href="https://www.nite.org.il/other-tests/amirnet/tips/?lang=en">${t('officialTips')}</a></p></footer>`;
+const guideLinks = () => !GUIDES ? '' : `<nav class="gnav" aria-label="${t('guides')}"><b>${t('guides')}</b>${[['exam-preparation', 'guidePrep'], ['vocabulary', 'nav_words'], ['sentence-completion', 'type_sc'], ['restatements', 'type_rs'], ['reading-comprehension', 'type_rc']].map(([p, k]) => `<a href="${LANG}/${p}/">${t(k)}</a>`).join('')}</nav>`;
+const footer = () => `<footer class="foot">${guideLinks()}<p>${t('footNote')}</p><p><a href="${NITE}">${t('officialTests')}</a><span aria-hidden="true"> · </span><a href="https://www.nite.org.il/other-tests/amirnet/tips/?lang=en">${t('officialTips')}</a></p></footer>`;
 
 PAGE.home = {
   live: true, needs: () => ['lessons', ...(S.cur && S.cur.n !== 'random' ? examFiles(String(S.cur.n)) : [])],

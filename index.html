@@ -3,16 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Amirnet Lagoon</title>
+<!-- seo -->
+<title>Amirnet Lagoon: AMIRNET Practice Exams, Words and Lessons</title>
+<meta name="description" content="Free AMIRNET practice: adaptive exams, 2,710 words with recordings, lessons and explained questions. In English, Arabic and Hebrew. No account needed.">
+<link rel="canonical" href="https://lagoon-study.github.io/">
+<link rel="alternate" hreflang="en" href="https://lagoon-study.github.io/en/">
+<link rel="alternate" hreflang="ar" href="https://lagoon-study.github.io/ar/">
+<link rel="alternate" hreflang="he" href="https://lagoon-study.github.io/he/">
+<link rel="alternate" hreflang="x-default" href="https://lagoon-study.github.io/">
+<meta property="og:site_name" content="Amirnet Lagoon">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Amirnet Lagoon: AMIRNET Practice Exams, Words and Lessons">
+<meta property="og:description" content="Free AMIRNET practice: adaptive exams, 2,710 words with recordings, lessons and explained questions. In English, Arabic and Hebrew. No account needed.">
+<meta property="og:url" content="https://lagoon-study.github.io/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_IL">
+<meta property="og:locale:alternate" content="he_IL">
+<meta property="og:image" content="https://lagoon-study.github.io/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pip the bird, the mascot of Amirnet Lagoon, on an aqua background">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://lagoon-study.github.io/#org","name":"Amirnet Lagoon","url":"https://lagoon-study.github.io/","logo":"https://lagoon-study.github.io/img/icons/icon-512.png"},{"@type":"WebSite","@id":"https://lagoon-study.github.io/#site","name":"Amirnet Lagoon","url":"https://lagoon-study.github.io/","inLanguage":["en","ar","he"],"publisher":{"@id":"https://lagoon-study.github.io/#org"}},{"@type":"WebApplication","@id":"https://lagoon-study.github.io/#app","name":"Amirnet Lagoon","url":"https://lagoon-study.github.io/","applicationCategory":"EducationalApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":["en","ar","he"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"},"publisher":{"@id":"https://lagoon-study.github.io/#org"}}]}</script>
+<!-- /seo -->
 <meta name="claude:search" content="Study site for AMIRNET, the English placement test of Israeli universities, in English, Arabic and Hebrew. 2,710 words with recordings, definitions and example sentences, a daily session with spaced review, eight lessons, a study library, a new random exam at any time from about 1,700 questions with the structure and timing of the real one, ten adaptive practice exams, 14 more practice exams, and an exam book with 80 sets of sentence completions, restatements and reading texts, all explained. Light and dark, wallpapers, a private copy of your progress.">
-<meta name="description" content="Words, lessons and practice exams for AMIRNET, the English placement test of Israeli universities and colleges. In English, Arabic and Hebrew.">
 <meta name="theme-color" content="#eaf4f7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Amirnet">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" type="image/png" href="img/icons/icon-64.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icons/icon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icons/icon-192.png">
 <link rel="apple-touch-icon" href="img/icons/icon-180.png">
 <script>
 /* Before the first picture: the saved language, light or dark, text size and motion, so nothing jumps or flashes. */
@@ -29,11 +51,18 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/frame.css">
 <link rel="stylesheet" href="css/study.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="preload" as="fetch" crossorigin href="data/words.json">
+<link rel="preload" as="fetch" crossorigin href="data/words.ar.json">
+<link rel="preload" as="fetch" crossorigin href="data/words.he.json">
+<link rel="preload" as="fetch" crossorigin href="data/topics.json">
+<link rel="preload" as="fetch" crossorigin href="data/audio.json">
+<link rel="preload" as="fetch" crossorigin href="data/lessons.json">
 <script defer src="js/util.js"></script>
 <script defer src="js/strings.js"></script>
 <script defer src="js/i18n.js"></script>
@@ -71,5 +100,9 @@
 <div id="toast" role="status"></div>
 <div id="live" class="sr" aria-live="polite"></div>
 <div id="busy" aria-hidden="true"><i></i></div>
+<noscript>
+<div class="nojs"><h1>Amirnet Lagoon</h1><p>The study app needs JavaScript. The guides and word lists can be read without it:</p>
+<p><a href="en/">English</a> · <a href="ar/" lang="ar">العربية</a> · <a href="he/" lang="he">עברית</a></p></div>
+</noscript>
 </body>
 </html>

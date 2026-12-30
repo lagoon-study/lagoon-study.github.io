@@ -4,6 +4,8 @@
 'use strict';
 const NATIVE = !!window.Capacitor?.isNativePlatform?.();
 const HOSTED = !NATIVE && (() => { try { return top === self && isSecureContext && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol); } catch (e) { return false; } })();
+/* the guide pages (en/, ar/, he/) exist only next to the app on its own address */
+const GUIDES = !NATIVE && (() => { try { return top === self && /^https?:$/.test(location.protocol); } catch (e) { return false; } })();
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let installEvent = null, swReady = null;

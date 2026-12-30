@@ -1,0 +1,5 @@
+# Everything is public, including the scripts, styles and data that search engines need to show the app.
+User-agent: *
+Allow: /
+
+Sitemap: https://lagoon-study.github.io/sitemap.xml

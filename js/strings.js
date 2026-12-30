@@ -25,6 +25,8 @@ const TEXT = {
   offText: ['Check your connection, then try again. Your progress is safe.', 'تحقّقوا من الاتصال بالإنترنت ثم حاولوا مرة أخرى. تقدّمكم محفوظ.', 'בדקו את החיבור לאינטרנט ונסו שוב. ההתקדמות שלכם שמורה.'],
   tryAgain: ['Try again', 'حاولوا مرة أخرى', 'נסו שוב'],
   footNote: ['An independent study site, not connected to the National Institute for Testing and Evaluation. The questions are written for practice and are not real exam questions.', 'موقع دراسة مستقل لا علاقة له بالمركز القطري للامتحانات والتقييم. الأسئلة كُتبت للتدريب وليست أسئلة من الامتحان الرسمي.', 'אתר לימוד עצמאי, ללא קשר למרכז הארצי לבחינות ולהערכה. השאלות נכתבו לתרגול ואינן שאלות מהבחינה הרשמית.'],
+  guides: ['Guides to read', 'أدلّة للقراءة', 'מדריכים לקריאה'],
+  guidePrep: ['Exam preparation', 'التحضير للامتحان', 'הכנה לבחינה'],
   officialTests: ['Official practice tests', 'امتحانات تدريب رسمية', 'מבחני תרגול רשמיים'],
   officialTips: ['Official tips', 'نصائح رسمية', 'טיפים רשמיים'],
   officialSite: ['About the exam, from the test makers', 'عن الامتحان، من الجهة الرسمية', 'על הבחינה, מהגוף הרשמי'],
